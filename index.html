@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Read any road sign</title>
+<title>Theory test practice</title>
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Road signs"><meta name="theme-color" content="#ffd52e">
@@ -30,18 +30,18 @@ button{cursor:pointer;min-height:48px;border-radius:8px;border:2px solid var(--l
 .keys dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center}
 .keys dt{width:38px;height:38px}.keys dd{margin:0;line-height:1.35}
 .sw{border-radius:6px;border:2px solid #fff}
-#practice{background:var(--panel);color:#15191d}
-#practice button{background:#fff;border-color:#15191d;color:#15191d}
+.quizband{background:var(--panel);color:#15191d}
+.quizband button{background:#fff;border-color:#15191d;color:#15191d}
 .modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-#practice .modes button[aria-pressed=true]{background:#15191d;color:#fff}
+.quizband .modes button[aria-pressed=true]{background:#15191d;color:#fff}
 .quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center;background:#fff;border-radius:16px;padding:clamp(16px,3vw,28px);color:#15191d}
 .quiz .pic{background:#dfe4e8;border-radius:10px;padding:20px;display:grid;place-items:center}
 .quiz .pic img{width:100%;height:clamp(150px,30vw,250px);object-fit:contain}
-.opts{display:grid;gap:10px}#practice .opts button{text-align:left;line-height:1.3}
-#practice .opts .right{background:#0b6b35;border-color:#0b6b35;color:#fff}#practice .opts .wrong{background:#b8121b;border-color:#b8121b;color:#fff}
+.opts{display:grid;gap:10px}.quizband .opts button{text-align:left;line-height:1.3}
+.quizband .opts .right{background:#0b6b35;border-color:#0b6b35;color:#fff}.quizband .opts .wrong{background:#b8121b;border-color:#b8121b;color:#fff}
 .opts button:disabled{cursor:default;opacity:1}
 #fb{margin-top:14px;min-height:0}#fb p{margin-bottom:10px}
-#practice #next{background:#005ea8;border-color:#005ea8;color:#fff;font-weight:600;width:100%}
+.quizband .go{background:#005ea8;border-color:#005ea8;color:#fff;font-weight:600;width:100%}
 @media(max-width:640px){.quiz{grid-template-columns:minmax(0,1fr);gap:16px}.quiz .pic{padding:12px}.quiz .pic img{height:124px}.modes button{padding-inline:10px;font-size:16px}}
 .stat{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin:0 auto 12px}
 .missed{display:grid;gap:10px;margin:12px 0;padding:0;list-style:none}.missed li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}.missed img{width:56px;height:56px;object-fit:contain}
@@ -65,8 +65,17 @@ body{min-height:100vh;padding-bottom:calc(60px + env(safe-area-inset-bottom,0px)
 body[data-v=plan] #foot{background:var(--bg)}body[data-v=practise]{background:var(--panel)}body[data-v=method] #rules,body[data-v=plan] #plan{min-height:0}
 #next{scroll-margin-bottom:84px}
 [hidden]{display:none!important}
+nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}nav a{font-size:14px;padding-inline:2px}
+body[data-v=steps]{background:var(--panel)}
+.steplist{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}.steplist a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;background:#fff;border-radius:14px;padding:16px;text-decoration:none}
+.steplist .no{font-size:36px;font-weight:800;line-height:1;grid-row:span 2}.steplist h2{font-size:21px;margin:0}.steplist p{margin:0;line-height:1.35}
+.bar{grid-column:1/-1;height:8px;border-radius:4px;background:#dfe4e8;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:#0b6b35}
+.back{display:inline-block;padding:10px 0;font-weight:600}.hook{background:#15191d;color:#fff;border-radius:12px;padding:16px;font-weight:600;font-size:19px;line-height:1.35}
+.quizband .lines article{background:#fff;border-radius:14px;padding:14px}.quizband .lines{gap:12px;margin-bottom:18px}
+.quiz .pic svg{height:clamp(124px,30vw,250px);width:auto;border-radius:8px}.ask{font-size:20px;line-height:1.3;font-weight:800;margin:0 0 14px}.quiz.nopic{grid-template-columns:minmax(0,1fr)}
+.again{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:14px}.again b{display:block}
 </style></head><body>
-<nav aria-label="Sections"><a href="#practise" data-v="practise">Practise</a><a href="#method-tab" data-v="method">Method</a><a href="#signs" data-v="signs">All signs</a><a href="#plan-tab" data-v="plan">Plan</a></nav>
+<nav aria-label="Sections"><a href="#steps" data-v="steps">Steps</a><a href="#practise" data-v="practise">Sign quiz</a><a href="#method-tab" data-v="method">Method</a><a href="#signs" data-v="signs">All signs</a><a href="#plan-tab" data-v="plan">Plan</a></nav>
 <section class="band" id="method"><h1>Read any road sign</h1>
 <p class="lead">Don't memorise signs one by one. Ask three questions: what shape is it, what colour is it, what is the picture? Here is the same bike on four signs.</p>
 <ul class="four" id="four"></ul>
@@ -85,7 +94,8 @@ body[data-v=plan] #foot{background:var(--bg)}body[data-v=practise]{background:va
 <dt class="sw" style="background:#ffd200"></dt><dd><b>Yellow:</b> temporary, such as road works and diversions. Also parking limits.</dd>
 <dt><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="6" fill="#fff"/><path d="M6 34 34 6" stroke="#d9141d" stroke-width="7"/></svg></dt><dd><b>Line through it:</b> the picture is banned, or it has ended.</dd></dl></div></div></section>
 
-<section class="band" id="practice"><h1>Practise</h1>
+<section class="band quizband" id="steps"></section>
+<section class="band quizband" id="practice"><h1>Road signs quiz</h1>
 <div class="modes" id="modes" role="group" aria-label="Quiz type"></div>
 <p class="stat"><span id="pos"></span><span id="learned"></span></p><div class="quiz" id="quiz"></div></section>
 
@@ -105,7 +115,7 @@ body[data-v=plan] #foot{background:var(--bg)}body[data-v=practise]{background:va
 <p class="lead">To pass you need 43 out of 50 on the questions and 44 out of 75 on hazard perception, both on the same day.</p>
 <p><a href="https://www.gov.uk/take-practice-theory-test">Free practice test on GOV.UK</a></p></section>
 <footer class="band" id="foot"><p>This is a study aid, not the official question bank. Check anything you are unsure of in the <a href="https://www.gov.uk/guidance/the-highway-code/traffic-signs">Highway Code traffic signs</a>. Your progress is saved on this device only. Sign pictures come from Wikimedia Commons through the @road-signs/uk collection, and three were redrawn for this page.</p></footer>
-<script src="signs.js"></script>
+<script src="signs.js"></script><script src="steps.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),by=Object.fromEntries(SIGNS.map(s=>[s.id,s]));
@@ -159,12 +169,12 @@ function draw(focus){
   const box=$('quiz'),s=by[Q.ids[Q.n]];
   if(!Q.ids.length){$('pos').textContent='';box.innerHTML='<div><h3>No mistakes waiting</h3><p>Signs you get wrong will collect here until you get them right.</p></div>';return}
   if(!s){$('pos').textContent='Round finished';
-    box.innerHTML=`<div><h2>${Q.score} out of ${Q.ids.length}</h2><p>${Q.missed.length?'Look at these again:':'All correct.'}</p><button id="next">Start another round</button></div><ul class="missed">${Q.missed.map(i=>`<li>${pic(by[i],'')}<span><b>${by[i].m}</b></span></li>`).join('')}</ul>`;
+    box.innerHTML=`<div><h2>${Q.score} out of ${Q.ids.length}</h2><p>${Q.missed.length?'Look at these again:':'All correct.'}</p><button id="next" class="go">Start another round</button></div><ul class="missed">${Q.missed.map(i=>`<li>${pic(by[i],'')}<span><b>${by[i].m}</b></span></li>`).join('')}</ul>`;
     $('next').onclick=()=>start(Q.mode==='miss'&&!P.miss.length?'mean':Q.mode);if(focus)$('next').focus({preventScroll:true});return}
   $('pos').textContent=`Sign ${Q.n+1} of ${Q.ids.length}, ${Q.score} right`;
   const kind=Q.mode==='kind',ans=kind?s.g:s.id,done=Q.pick!==null;
   box.innerHTML=`<div class="pic">${pic(s,done?s.m:'Road sign to identify')}</div><div><div class="opts">${Q.opts.map(o=>`<button data-o="${o}" ${done?'disabled':''} class="${done?(o===ans?'right':o===Q.pick?'wrong':''):''}">${kind?KIND[o]:by[o].m}</button>`).join('')}</div><div id="fb" aria-live="polite"></div></div>`;
-  if(done){$('fb').innerHTML=`<p><b>${Q.pick===ans?'Right.':'Not quite.'}</b> ${kind?`${whyKind(s)} This one is “${s.m}”.`:s.w}</p><button id="next">${Q.n+1<Q.ids.length?'Next sign':'See my score'}</button>`;
+  if(done){$('fb').innerHTML=`<p><b>${Q.pick===ans?'Right.':'Not quite.'}</b> ${kind?`${whyKind(s)} This one is “${s.m}”.`:s.w}</p><button id="next" class="go">${Q.n+1<Q.ids.length?'Next sign':'See my score'}</button>`;
     $('next').onclick=()=>{Q.n++;deal();draw(1);scrollTo(0,0)};if(focus){$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'})}}
 }
 $('modes').onclick=e=>{const b=e.target.closest('[data-m]');if(b)start(b.dataset.m)};
@@ -183,12 +193,38 @@ function list(){
 }
 $('filters').onclick=e=>{const b=e.target.closest('[data-g]');if(b){grp=b.dataset.g;list()}};
 $('q').oninput=list;
-// One section at a time, like an app. The quiz is the start view.
-const VIEWS={practise:['practice'],method:['method','lines','rules'],signs:['all'],plan:['plan','foot']},HASH={'method-tab':'method','plan-tab':'plan',signs:'signs'};
-function view(){const v=HASH[location.hash.slice(1)]||'practise';document.body.dataset.v=v;
+
+// Steps 1 to 5: #steps is the list, #step-2 a lesson, #step-2-quiz its questions
+let T={ok:{}};
+try{const x=JSON.parse(localStorage.getItem('steps-v1'));if(x&&x.ok)T={ok:x.ok}}catch(e){}
+const known=i=>STEPS[i].q.filter(q=>T.ok[i+'|'+q[0]]>0).length;
+let R=null;
+const go=n=>`<a class="back" href="#${n?`step-${n}`:'steps'}">${n?'Back to the lesson':'All steps'}</a>`;
+function newRound(i){R={i,n:0,score:0,missed:[],pick:null,qs:mix(STEPS[i].q).sort((a,b)=>(T.ok[i+'|'+a[0]]||0)-(T.ok[i+'|'+b[0]]||0)).slice(0,10)};R.opts=mix([R.qs[0][1],...R.qs[0][2]])}
+function steps(focus){
+  const m=location.hash.match(/^#step-([1-5])(-quiz)?$/),el=$('steps');
+  if(!m){R=null;el.innerHTML=`<h1>Theory test steps</h1><p class="lead">Take them in order. Read the lesson, then do the questions until the bar is full.</p><ol class="steplist">${STEPS.map((s,i)=>`<li><a href="#step-${i+1}"><span class="no">${i+1}</span><h2>${s.n}</h2><p>${s.s}</p><p class="bar"><i style="width:${known(i)/s.q.length*100}%"></i></p><p style="grid-column:1/-1">${known(i)} of ${s.q.length} questions right</p></a></li>`).join('')}</ol><p style="margin-top:18px">A study aid based on the Highway Code, not the official question bank.</p>`;return}
+  const i=m[1]-1,s=STEPS[i];
+  if(!m[2]){R=null;el.innerHTML=`${go()}<h1>${i+1}. ${s.n}</h1><p class="hook">${s.hook}</p><div class="lines">${s.r.map(([p,h,t])=>`<article>${p}<div><h3>${h}</h3><p>${t}</p></div></article>`).join('')}</div><button class="go" id="sgo">Practise these</button>`;
+    $('sgo').onclick=()=>location.hash=`step-${i+1}-quiz`;return}
+  if(!R||R.i!==i)newRound(i);
+  const q=R.qs[R.n];
+  if(!q){el.innerHTML=`${go(i+1)}<div class="quiz nopic"><div><h2>${R.score} out of ${R.qs.length}</h2><p>${known(i)} of ${s.q.length} questions right in this step.</p><button class="go" id="snext">Do another round</button>${R.missed.length?`<ul class="again">${R.missed.map(x=>`<li>${x[0]}<b>${x[1]}</b></li>`).join('')}</ul>`:''}</div></div>`;
+    $('snext').onclick=()=>{newRound(i);steps();scrollTo(0,0)};return}
+  const done=R.pick!==null;
+  el.innerHTML=`${go(i+1)}<p class="stat"><span>Question ${R.n+1} of ${R.qs.length}, ${R.score} right</span></p><div class="quiz ${q[4]?'':'nopic'}">${q[4]?`<div class="pic">${q[4]}</div>`:''}<div><h2 class="ask">${q[0]}</h2><div class="opts">${R.opts.map((o,k)=>`<button data-k="${k}" ${done?'disabled':''} class="${done?(o===q[1]?'right':k===R.pick?'wrong':''):''}">${o}</button>`).join('')}</div><div id="sfb" aria-live="polite" style="margin-top:14px">${done?`<p><b>${R.opts[R.pick]===q[1]?'Right.':'Not quite.'}</b> ${q[3]}</p><button class="go" id="snext" style="scroll-margin-bottom:84px">${R.n+1<R.qs.length?'Next question':'See my score'}</button>`:''}</div></div></div>`;
+  if(done){$('snext').onclick=()=>{R.n++;R.pick=null;const x=R.qs[R.n];if(x)R.opts=mix([x[1],...x[2]]);steps();scrollTo(0,0)};if(focus){$('snext').focus({preventScroll:true});$('snext').scrollIntoView({block:'nearest'})}}
+}
+$('steps').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||!R||R.pick!==null)return;
+  const q=R.qs[R.n],k=R.i+'|'+q[0];R.pick=+b.dataset.k;const good=R.opts[R.pick]===q[1];
+  if(good)R.score++;else R.missed.push(q);T.ok[k]=good?(T.ok[k]||0)+1:0;
+  try{localStorage.setItem('steps-v1',JSON.stringify(T))}catch(e){}steps(1)};
+// One section at a time, like an app. The steps are the start view.
+const VIEWS={steps:['steps'],practise:['practice'],method:['method','lines','rules'],signs:['all'],plan:['plan','foot']},HASH={practise:'practise','method-tab':'method','plan-tab':'plan',signs:'signs'};
+function view(){const v=HASH[location.hash.slice(1)]||'steps';document.body.dataset.v=v;
   for(const[k,ids]of Object.entries(VIEWS))for(const i of ids)$(i).hidden=k!==v;
   document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
-addEventListener('hashchange',view);view();
+addEventListener('hashchange',()=>{view();steps()});view();steps();
 if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({Q,grp,q:$('q').value}));
 const boot=d=>{if(d?.Q?.ids?.every(i=>by[i])&&d.Q.ids.length){Q=d.Q;grp=d.grp||'all';$('q').value=d.q||'';draw()}else start('mean');list()};
