@@ -29,7 +29,7 @@ const lanes=box(ln(8,W)+ln(34,W,'12 10')+ln(60,W,'12 10')+ln(88,W)+`<rect x="13"
 const P=box('<rect x="14" y="26" width="68" height="68" rx="6" fill="#005ea8"/><text x="48" y="78" font-size="52" font-weight="800" fill="#fff" text-anchor="middle">P</text>','#dfe4e8');
 const bikegap=box(ln(6,W)+`<rect x="60" y="40" width="24" height="46" rx="7" fill="${Y}"/><path d="M18 44v38" stroke="#fff" stroke-width="5"/><circle cx="18" cy="62" r="6" fill="#fff"/><path d="M27 63h28M33 57l-6 6 6 6M49 57l6 6-6 6" fill="none" stroke="#fff" stroke-width="3"/>`);
 const one=(c,n)=>box(kerb+ln(30,c)+(n>1?ln(39,c):''));
-return [
+const steps=[
 {n:'Colours and lines on the road',s:'Studs, yellow and red lines, zigzags, boxes',
 hook:'Red is the left edge, amber is the middle barrier. The more paint there is, the stricter the rule.',
 r:[
@@ -81,6 +81,7 @@ q:[
 ['The light is green but the road ahead is blocked. What should you do?','Wait until the way is clear',['Go, because it is green','Move up and wait in the junction','Sound your horn'],'Green means go only if the way is clear.',light(0,0,1)],
 ['The main light is red, with a green arrow pointing left. What may you do?','Go left if it is clear',['Go in any direction','Go straight on slowly','Nothing until the red light goes out'],'The arrow lets you go its way only.',arrow],
 ['You are at a pelican crossing and amber is flashing. What must you do?','Give way to people on the crossing',['Stop until it turns green','Go at once, people must wait','Flash your lights and go'],'Flashing amber: people on the crossing go first. If it is empty, go carefully.',light(0,1,0,rays)],
+['Who is a pegasus crossing for?','Horse riders',['Cyclists only','School children only','Trams'],'It is also called an equestrian crossing.'],
 ['Which crossing has a flashing amber light?','Pelican',['Puffin','Toucan','Zebra'],'Puffin and toucan lights follow the normal order.'],
 ['Who can use a toucan crossing?','Walkers and cyclists',['Walkers only','Horse riders only','Cyclists and buses'],'Toucan: “two can” cross.'],
 ['Someone is waiting at a zebra crossing. What should you do?','Give way and let them cross',['Carry on, they must wait','Wave them across','Sound your horn to warn them'],'Give way to people waiting. Don\'t wave, because another driver may not stop.',zebra],
@@ -130,7 +131,8 @@ r:[
 [big('← or →','one-way'),'One-way street','You may pass on either side. On other roads, pass on the right. You may pass on the left if the car ahead is signalling right and there is room.'],
 [P,'Parking','Not near a bend, the top of a hill, a school entrance, a bus stop, or opposite a traffic island. At night, face the same way as the traffic.'],
 [big('▲ away','▼ to kerb'),'Parking on a hill','Facing up: turn the wheels <b>away</b> from the kerb. Facing down: turn them <b>towards</b> the kerb.'],
-[big('Reverse','into, not out'),'Reversing','Never reverse from a side road into a main road.']],
+[big('Reverse','into, not out'),'Reversing','Never reverse from a side road into a main road.'],
+[big('MSM','every move'),'Before you turn, change lane or stop','Check your mirrors, signal, then manoeuvre. The manoeuvre has three parts: position, speed, look.']],
 q:[
 ['Who do you give way to at a roundabout?','Traffic from your right',['Traffic from your left','Traffic behind you','Nobody, if you are going straight on'],'Unless signs or lights say something different.',round],
 ['When should you signal left to leave a roundabout?','After you pass the exit before yours',['As you join the roundabout','After you have left it','Only if a car is behind you'],'Too early and others think you are taking the exit before.',round],
@@ -147,7 +149,9 @@ q:[
 ['Where should you not park?','Opposite a traffic island',['In a marked bay','In a car park','On your own drive'],'The road is already narrow there. You would block it.',P],
 ['You park facing downhill, beside a kerb. Which way should you turn the wheels?','Towards the kerb',['Away from the kerb','Straight ahead','It makes no difference'],'If the brake fails, the kerb stops the car. Facing uphill, turn them away.'],
 ['You are in a side road and want to join the main road. What must you not do?','Reverse out into the main road',['Stop at the line','Look both ways twice','Wait for a gap'],'Reverse into a side road or drive, never out onto a main road.'],
-['How should you open your car door by the road?','Use the hand furthest from the door',['Push it open quickly','Use the hand nearest the door','Open it, then look'],'It turns your body, so you look over your shoulder and see bikes.']]},
+['How should you open your car door by the road?','Use the hand furthest from the door',['Push it open quickly','Use the hand nearest the door','Open it, then look'],'It turns your body, so you look over your shoulder and see bikes.'],
+['What does MSM stand for?','Mirrors, Signal, Manoeuvre',['Mirrors, Speed, Manoeuvre','Move, Signal, Mirrors','Mirrors, Stop, Move'],'Mirrors always come first, before you signal.'],
+['The manoeuvre part of MSM is split into PSL. What is PSL?','Position, Speed, Look',['Position, Signal, Look','Park, Stop, Leave','Position, Stop, Lights'],'Get in the right place, set your speed, then look before you go.']]},
 {n:'Motorways',s:'Lanes, red X, emergency areas, breakdowns',
 hook:'Keep left unless you are overtaking. Never reverse, never stop, and never drive under a red X.',
 r:[
@@ -177,4 +181,22 @@ q:[
 ['Who may use a motorway?','A learner in a dual-control car with an approved instructor',['A cyclist','A learner with a parent','A person riding a horse'],'Learners need an approved instructor, L plates and dual controls.'],
 ['All lanes are queuing and the lane on your right is moving slower than yours. May you pass on the left?','Yes, stay in your lane and keep pace with it',['No, stop until they pass','Yes, and weave between lanes','Only on the hard shoulder'],'In queues you may keep up with your own lane. Don\'t change lanes to pass on the left.'],
 ['You feel tired on a motorway. What should you do?','Leave at the next exit or services and rest',['Stop on the hard shoulder and sleep','Stop in an emergency area','Drive faster to get home'],'Open a window for now, but only a proper stop fixes it.']]}
-]})();
+];
+// Memory words. For each step: rule number -> [words, numbers of the questions that show them after an answer]
+const words=[
+{0:['moto<b>RWAY</b>, going left to right: <b>R</b>ed, <b>W</b>hite, <b>A</b>mber. Then <b>Y</b> for “yes, you can leave or join”, which is green.',[0,1,2,3]],
+2:['Longer line, danger sign.',[6]],3:['<b>S</b>olid: <b>s</b>tay on your side.',[5]],
+5:['yello<b>W</b>: no <b>W</b>aiting.',[8]],6:['re<b>D</b>: <b>D</b>on\'t stop.',[9]],7:['<b>Z</b>igzag: <b>z</b>ero parking.',[10]],
+8:['<b>BOX</b>: <b>B</b>locked? Stay <b>O</b>utside. E<b>X</b>it clear? Go.',[11,12]],9:['<b>S</b>olid line across the road: <b>s</b>top.',[13]]},
+{3:['<b>A</b>mber <b>a</b>lone: <b>a</b>pply the brakes.',[3]],5:['<b>PELICON</b>: <b>PE</b>destrian <b>LI</b>ght <b>CON</b>trolled. It is the one with the flashing amber light.',[6,8]],
+6:['<b>Z</b>ebra: <b>z</b>ero traffic lights.',[10]],7:['<b>Tou</b>can: <b>two can</b> cross. <b>Pegasus</b> is a flying horse: that crossing is for horse riders.',[7,9]],8:['Two flashing red, stop dead.',[14]]},
+{1:['<b>SI</b>ngle road: <b>si</b>xty. The others are 70.',[0,1,2]],2:['<b>TOW</b>: <b>T</b>en <b>O</b>ff <b>W</b>hen towing.',[4,5]],
+6:['<b>2, 4, 20</b>: dry, wet, ice.',[10,11,12]],7:['<b>T</b> junction: <b>t</b>en metres.',[13]]},
+{0:['<b>R</b>oundabout: give way to the <b>r</b>ight.',[0]],2:['<b>No</b> signs: <b>no</b>body first.',[3]],
+4:['<b>BBC</b>: <b>B</b>ends, <b>B</b>rows (hilltops) and bridges, <b>C</b>rossings and crossroads. Don\'t pass at any of them.',[7]],
+5:['One way, both sides OK.',[5]],7:['Facing up: “up, up and <b>away</b>”. Facing <b>d</b>own: wheels <b>d</b>rop to the kerb.',[13]],8:['Reverse <b>in</b>, drive <b>out</b>.',[14]],6:['<b>SCALP</b>: <b>S</b>afe, <b>C</b>onvenient <b>A</b>nd <b>L</b>egal <b>P</b>lace.',[12]],9:['<b>MSM</b>: <b>M</b>irrors, <b>S</b>ignal, <b>M</b>anoeuvre. Then <b>PSL</b>: <b>P</b>osition, <b>S</b>peed, <b>L</b>ook.',[16,17]]},
+{0:['<b>O</b>ther lanes are for <b>o</b>vertaking.',[0,1]],1:['<b>JOIN</b>: <b>J</b>udge the speed, <b>O</b>thers go first, then <b>IN</b> to the gap.',[3]],
+2:['<b>X</b>: e<b>X</b>it that lane.',[2]],4:['<b>SOS</b>: <b>S</b>top <b>O</b>nly if <b>S</b>erious.',[5,6]],5:['Missed it? Forget it. Next exit.',[4]],
+6:['<b>LEFT</b>: <b>L</b>eft side, <b>E</b>mergency (hazard) lights on, <b>F</b>ar from traffic, <b>T</b>elephone.',[7,8]],7:['<b>B</b>elt on, lights <b>b</b>linking, 999.',[9]]}];
+words.forEach((w,i)=>Object.entries(w).forEach(([k,[t,qs]])=>{steps[i].r[k][3]=t;for(const n of qs)steps[i].q[n][5]=t}));
+return steps})();
