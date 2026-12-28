@@ -74,7 +74,8 @@ body[data-v=steps]{background:var(--panel)}
 .quizband .lines article{background:#fff;border-radius:14px;padding:14px}.quizband .lines{gap:12px;margin-bottom:18px}
 .quiz .pic svg{height:clamp(124px,30vw,250px);width:auto;border-radius:8px}.ask{font-size:20px;line-height:1.3;font-weight:800;margin:0 0 14px}.quiz.nopic{grid-template-columns:minmax(0,1fr)}
 .mem{background:#dcebf7;color:#15191d;border-radius:8px;padding:8px 10px;margin-top:8px!important}.mem b{color:#005ea8;font-weight:800}
-.again{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:14px}.again b{display:block}
+.mocknav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.qmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin:14px 0}.qmap button{padding:0}.quizband .qmap .a{background:#15191d;color:#fff}.quizband .qmap .f{outline:4px solid #ffb000}.quizband .opts .on{background:#005ea8;border-color:#005ea8;color:#fff}
+.again{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:14px}.again>li>b{display:block}
 </style></head><body>
 <nav aria-label="Sections"><a href="#steps" data-v="steps">Steps</a><a href="#practise" data-v="practise">Sign quiz</a><a href="#method-tab" data-v="method">Method</a><a href="#signs" data-v="signs">All signs</a><a href="#plan-tab" data-v="plan">Plan</a></nav>
 <section class="band" id="method"><h1>Read any road sign</h1>
@@ -195,7 +196,7 @@ function list(){
 $('filters').onclick=e=>{const b=e.target.closest('[data-g]');if(b){grp=b.dataset.g;list()}};
 $('q').oninput=list;
 
-// Steps 1 to 5: #steps is the list, #step-2 a lesson, #step-2-quiz its questions
+// Steps 1 to 9: #steps is the list, #step-2 a lesson, #step-2-quiz its questions
 let T={ok:{}};
 try{const x=JSON.parse(localStorage.getItem('steps-v1'));if(x&&x.ok)T={ok:x.ok}}catch(e){}
 const known=i=>STEPS[i].q.filter(q=>T.ok[i+'|'+q[0]]>0).length;
@@ -203,10 +204,48 @@ let R=null;
 const mem=w=>w?`<p class="mem">${w}</p>`:'';
 const go=n=>`<a class="back" href="#${n?`step-${n}`:'steps'}">${n?'Back to the lesson':'All steps'}</a>`;
 function newRound(i){R={i,n:0,score:0,missed:[],pick:null,qs:mix(STEPS[i].q).sort((a,b)=>(T.ok[i+'|'+a[0]]||0)-(T.ok[i+'|'+b[0]]||0)).slice(0,10)};R.opts=mix([R.qs[0][1],...R.qs[0][2]])}
+// Full mock: 10 signs and 5 questions from each of steps 1 to 8. No answers shown until the end. Saved, so it survives closing the app.
+const PASS=43,MINS=57;let M=null,MH=[],tick;
+try{MH=(JSON.parse(localStorage.getItem('mock-scores'))||[]).filter(Number.isFinite);M=JSON.parse(localStorage.getItem('mock-v1'))}catch(e){}
+const mq=x=>{ // one mock question, whether it is a sign or a step question
+  if(x.id){const s=by[x.id];return s&&{t:'What does this sign mean?',a:s.m,p:pic(s,'Road sign to identify'),w:s.w,g:'Road signs'}}
+  const q=STEPS[x.i]?.q.find(q=>q[0]===x.q);return q&&{t:q[0],a:q[1],p:q[4],w:q[3],m:q[5],g:STEPS[x.i].n}};
+if(!M?.qs?.every?.(x=>{const q=mq(x);return q&&x.o.includes(q.a)}))M=null;
+const keepM=()=>{try{M?localStorage.setItem('mock-v1',JSON.stringify(M)):localStorage.removeItem('mock-v1')}catch(e){}};
+function newMock(){
+  const signs=mix(SIGNS).slice(0,10).map(s=>{const rest=mix(SIGNS.filter(x=>x!==s)),near=[...rest.filter(x=>x.t===s.t).slice(0,2),...rest.filter(x=>x.g===s.g),...rest].map(x=>x.m).filter((m,i,a)=>m!==s.m&&a.indexOf(m)===i);return{id:s.id,o:mix([s.m,...near.slice(0,3)])}});
+  const rest=STEPS.slice(0,8).flatMap((s,i)=>mix(s.q).slice(0,5).map(q=>({i,q:q[0],o:mix([q[1],...q[2]])})));
+  M={qs:mix([...signs,...rest]),n:0,end:Date.now()+MINS*6e4,done:false};keepM()}
+function endMock(){
+  M.done=true;M.score=M.qs.filter(x=>x.pick===mq(x).a).length;MH.push(M.score);MH=MH.slice(-20);
+  for(const x of M.qs)if(x.pick!==mq(x).a){if(x.id){P.ok[x.id]=0;if(!P.miss.includes(x.id))P.miss.push(x.id)}else T.ok[x.i+'|'+x.q]=0}
+  save();try{localStorage.setItem('mock-scores',JSON.stringify(MH));localStorage.setItem('steps-v1',JSON.stringify(T))}catch(e){}keepM()}
+const left=()=>{const s=Math.max(0,Math.ceil((M.end-Date.now())/1000));return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+function mock(){
+  const el=$('steps'),again=()=>{mock();scrollTo(0,0)};clearInterval(tick);
+  if(M&&!M.done&&Date.now()>=M.end)endMock();
+  if(!M){el.innerHTML=`${go()}<h1>Full mock test</h1><p class="hook">50 questions, 57 minutes. You need ${PASS} to pass, the same as the real test.</p><p>No answers are shown until the end. You can go back, change an answer, or flag a question to check later. The clock keeps running if you close the app.</p><button class="go" id="mgo">Start the test</button>${MH.length?`<p style="margin-top:18px">Your scores: ${MH.join(', ')}</p>`:''}`;
+    $('mgo').onclick=()=>{newMock();again()};return}
+  if(M.done){
+    const wrong=M.qs.filter(x=>x.pick!==mq(x).a),tot={};
+    for(const x of M.qs){const q=mq(x),t=tot[q.g]??=[0,0];t[1]++;if(x.pick===q.a)t[0]++}
+    el.innerHTML=`${go()}<div class="quiz nopic"><div><h1>${M.score} out of 50</h1><p><b>${M.score>=PASS?'That is a pass.':`Not a pass yet. You need ${PASS}.`}</b></p><h3>By topic</h3><ul>${Object.entries(tot).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([g,[a,b]])=>`<li>${g}: ${a} of ${b}</li>`).join('')}</ul><button class="go" id="mgo">Take another test</button>${wrong.length?`<h3 style="margin-top:22px">Look at these again</h3><ul class="again">${wrong.map(x=>{const q=mq(x);return`<li>${q.p?`<div style="width:72px">${q.p}</div>`:''}${q.t}<b>${q.a}</b><span>${x.pick?`You said: ${x.pick}. `:'You left this blank. '}${q.w}</span>${mem(q.m)}</li>`}).join('')}</ul>`:''}</div></div>`;
+    $('mgo').onclick=()=>{newMock();again()};return}
+  tick=setInterval(()=>{if(location.hash!=='#mock')return clearInterval(tick);if(Date.now()>=M.end)return again();const c=$('mclock');if(c)c.textContent=left()},1000);
+  const x=M.qs[M.n],to=n=>{M.n=n;keepM();again()};
+  if(!x){const blank=M.qs.filter(x=>!x.pick).length;
+    el.innerHTML=`<p class="stat"><span>Check your answers</span><b id="mclock">${left()}</b></p><div class="quiz nopic"><div><h2>${blank?`${blank} not answered`:'All answered'}</h2><p>Black is answered. An orange ring is flagged. Tap a number to go back to it.</p><div class="qmap">${M.qs.map((x,i)=>`<button data-n="${i}" class="${x.pick?'a':''} ${x.f?'f':''}" aria-label="Question ${i+1}, ${x.pick?'answered':'not answered'}${x.f?', flagged':''}">${i+1}</button>`).join('')}</div><button class="go" id="mend">Finish and see my score</button></div></div>`;
+    el.querySelector('.qmap').onclick=e=>{const b=e.target.closest('[data-n]');if(b)to(+b.dataset.n)};$('mend').onclick=()=>{endMock();again()};return}
+  const q=mq(x);
+  el.innerHTML=`<p class="stat"><span>Question ${M.n+1} of 50</span><b id="mclock">${left()}</b></p><div class="quiz ${q.p?'':'nopic'}">${q.p?`<div class="pic">${q.p}</div>`:''}<div><h2 class="ask">${q.t}</h2><div class="opts">${x.o.map((o,k)=>`<button data-a="${k}" aria-pressed="${o===x.pick}" class="${o===x.pick?'on':''}">${o}</button>`).join('')}</div><div class="mocknav"><button id="mback" ${M.n?'':'disabled'}>Back</button><button id="mflag" aria-pressed="${!!x.f}">${x.f?'Flagged':'Flag'}</button></div><button class="go" id="mnext" style="margin-top:10px">${M.n<49?'Next':'Check my answers'}</button>${M.n<49?'<button id="mmap" style="width:100%;margin-top:10px">See all questions</button>':''}</div></div>`;
+  el.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-a]');if(b){x.pick=x.o[b.dataset.a];keepM();mock()}};
+  $('mback').onclick=()=>to(M.n-1);$('mnext').onclick=()=>to(M.n+1);$('mflag').onclick=()=>{x.f=!x.f;keepM();mock()};if($('mmap'))$('mmap').onclick=()=>to(50);
+}
 function steps(focus){
-  const m=location.hash.match(/^#step-([1-5])(-quiz)?$/),el=$('steps');
+  const m=location.hash.match(/^#step-([1-9])(-quiz)?$/),el=$('steps');
+  if(location.hash==='#mock'){R=null;return mock()}
   if(location.hash==='#step-words'){R=null;el.innerHTML=`${go()}<h1>Memory words</h1>${STEPS.map((s,i)=>`<h2 style="margin-top:26px">${i+1}. ${s.n}</h2>${s.r.filter(x=>x[3]).map(x=>`<p class="mem" style="background:#fff">${x[3]}</p>`).join('')}`).join('')}`;return}
-  if(!m){R=null;el.innerHTML=`<h1>Theory test steps</h1><p class="lead">Take them in order. Read the lesson, then do the questions until the bar is full.</p><ol class="steplist">${STEPS.map((s,i)=>`<li><a href="#step-${i+1}"><span class="no">${i+1}</span><h2>${s.n}</h2><p>${s.s}</p><p class="bar"><i style="width:${known(i)/s.q.length*100}%"></i></p><p style="grid-column:1/-1">${known(i)} of ${s.q.length} questions right</p></a></li>`).join('')}<li><a href="#step-words"><span class="no">A</span><h2>All the memory words</h2><p>A quick read before the test</p></a></li></ol><p style="margin-top:18px">A study aid based on the Highway Code, not the official question bank.</p>`;return}
+  if(!m){R=null;el.innerHTML=`<h1>Theory test steps</h1><p class="lead">Take them in order. Read the lesson, then do the questions until the bar is full. When all nine are full, take mock tests.</p><ol class="steplist">${STEPS.map((s,i)=>`<li><a href="#step-${i+1}"><span class="no">${i+1}</span><h2>${s.n}</h2><p>${s.s}</p><p class="bar"><i style="width:${known(i)/s.q.length*100}%"></i></p><p style="grid-column:1/-1">${known(i)} of ${s.q.length} questions right</p></a></li>`).join('')}<li><a href="#mock"><span class="no">M</span><h2>Full mock test</h2><p>50 mixed questions in 57 minutes, like the real test</p>${MH.length?`<p style="grid-column:1/-1">Last score: ${MH.at(-1)} out of 50. Best: ${Math.max(...MH)}.</p>`:''}</a></li><li><a href="#step-words"><span class="no">A</span><h2>All the memory words</h2><p>A quick read before the test</p></a></li></ol><p style="margin-top:18px">A study aid based on the Highway Code, not the official question bank.</p>`;return}
   const i=m[1]-1,s=STEPS[i];
   if(!m[2]){R=null;el.innerHTML=`${go()}<h1>${i+1}. ${s.n}</h1><p class="hook">${s.hook}</p><div class="lines">${s.r.map(([p,h,t,w])=>`<article>${p}<div><h3>${h}</h3><p>${t}</p>${mem(w)}</div></article>`).join('')}</div><button class="go" id="sgo">Practise these</button>`;
     $('sgo').onclick=()=>location.hash=`step-${i+1}-quiz`;return}
