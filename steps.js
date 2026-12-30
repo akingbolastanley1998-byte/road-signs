@@ -300,7 +300,51 @@ q:[
 ['A car waits in a side road ahead. When should you click?','When it starts to pull out',['Only after it has hit you','When you have passed it','When it switches on its radio'],'Watch its front wheels. They show movement first.'],
 ['The car in front shows its brake lights. What should you think?','Something ahead is changing, get ready to slow',['It is speeding up, so you can go faster','It wants you to overtake straight away','It has turned on its headlights'],'If you would have to slow down too, click.'],
 ['You see a bus stopped ahead with its right signal flashing. What may develop?','It may pull out in front of you',['It may drive backwards','It may turn into a side road on the left','Nothing, buses always wait'],'You would have to slow down, so be ready to click.'],
-['Can you go back and do a clip again?','No, you get one try',['Yes, once','Yes, until the time ends','Only if you pay'],'Keep your eyes on the screen from start to finish.']]}
+['Can you go back and do a clip again?','No, you get one try',['Yes, once','Yes, until the time ends','Only if you pay'],'Keep your eyes on the screen from start to finish.']]},
+// Not a normal step: the questions Stanley missed in another app's mock tests, in our own words, each asked two ways.
+{n:'My missed questions',s:'The 13 from your screenshots, each asked two ways',mine:true,
+hook:'Learn the 13 facts, then answer until the bar is full. Each one comes up in two different ways.',
+r:[
+[big('Cap on','no spills'),'Fuel spills','Make sure the filler cap is properly fastened. Spilt fuel is slippery, most of all for motorbikes.'],
+[big('ADAS','safety'),'What ADAS is for','Advanced driver assistance systems are there to make the roads <b>safer</b>. Easier driving is not the main reason.'],
+[big('Fire','drive out','#b8121b'),'Car on fire in a tunnel','Drive out of the tunnel if it is safe to do so. If you can\'t, stop, switch off, get out and call for help.'],
+[big('PPC','level crossing','#b8121b'),'Breaking down on a level crossing','Get everyone out and clear <b>first</b>. Then use the railway phone. Move the car only if there is time.'],
+[big('Oil','long trip'),'Checking the oil','Check it before a long journey, with the engine cold and the car on level ground.'],
+[big('ABS light','get it checked','#b8121b'),'ABS warning light stays on','Have the brakes checked straight away. Don\'t try to work it out yourself.'],
+[big('Lane alert','quiet road'),'Help on a quiet motorway','Lane-departure warning helps most, because it is easy to get sleepy and drift.'],
+[big('Short trips','walk instead'),'Harming the environment less','Avoid lots of short journeys. A cold engine burns more fuel and makes more pollution.'],
+[big('Service','on time'),'Following the service schedule','It keeps your car reliable. It does not change your tax, your insurance or your journey time.'],
+[big('Cruise','still driving'),'Adaptive cruise control is on','You are still in charge. Keep looking at the road and the signs. No hand-held phone, no eating, seat belt on.'],
+[big('Clutch','not held down'),'Clutch down or in neutral too long','The car is coasting, so you have less control.'],
+[bikegap,'Passing a cyclist at 30 mph','Give at least as much room as you would give a car, and at least 1.5 metres.'],
+[box('<path d="M48 14 92 92H4z" fill="#fff" stroke="#e31017" stroke-width="9" stroke-linejoin="round"/><text x="48" y="82" font-size="20" font-weight="800" text-anchor="middle" fill="#111">Ford</text>','#dfe4e8'),'After a ford','A ford is water across the road. Once you are through, test your brakes.']],
+q:[
+['How can you stop fuel spilling from your car?','Make sure the filler cap is properly closed',['Fill the tank only three quarters of the way','Fit a filler cap that has a lock on it','Make sure the fuel gauge is working'],'A loose cap lets fuel splash out. A lock or a gauge doesn\'t stop that.'],
+['You have just filled up with fuel. What should you check before you drive off?','The filler cap is on tight',['The tank is not completely full','The fuel gauge has reset to zero','The cap has a working lock'],'Spilt fuel makes the road slippery for other people.'],
+['What are advanced driver assistance systems (ADAS) mainly for?','Making the roads safer',['Making driving less effort','Cutting pollution from cars','Getting you there sooner'],'They may also make driving easier, but safety is the main reason.'],
+['Your car can brake by itself in an emergency and warn you if you drift. What is the main aim of features like these?','To help prevent crashes',['To let you relax at the wheel','To save you money on fuel','To shorten your journey'],'These are ADAS. Think of the S as safety.'],
+['You are in a tunnel and your car catches fire. What should you do?','Keep going and drive out, if that is safe',['Stop and walk to an emergency phone','Stop at the side and keep the engine on','Park in the nearest space off the road'],'Smoke and heat are trapped in a tunnel, so out is best.'],
+['Your car is on fire in a tunnel. Why is it best to drive out if you safely can?','Smoke and heat get trapped inside',['Phones never work in a tunnel','The tunnel lights will go out','You would have to pay a fine'],'If you can\'t drive out, stop, switch off, get out and call for help.'],
+['Your car stops working on a level crossing. What do you do first?','Get everyone out and away from it',['Walk along the track to warn the train','Stay inside and wait to be told what to do','Go back and warn the drivers behind you'],'People first, then the phone, then the car.'],
+['You broke down on a level crossing and everyone is now safely clear. What should you do next?','Use the railway phone to tell the operator',['Go back to the car and wait inside it','Walk down the track to look for a train','Take photos for your insurance company'],'They can stop the trains. Move the car only if there is time.'],
+['When is it a good time to check your engine oil?','Before you set off on a long journey',['Straight after a drive, when the engine is hot','Each and every time you use the car','Only first thing in the morning'],'You don\'t need to do it every drive.'],
+['You are driving to Scotland tomorrow. Which check should you make on the engine?','The oil level',['The colour of the exhaust','The age of the spark plugs','The size of the fuel tank'],'Low oil can wreck an engine on a long trip.'],
+['The ABS warning light comes on and does not go out. What should you do?','Get the brakes checked straight away',['Top up the brake fluid and carry on','See if the handbrake is still on','Test how far the brake pedal moves'],'The anti-lock system may not work, so a garage must look at it.'],
+['Which of these needs a brake check at a garage without delay?','An ABS light that stays on while you drive',['An ABS light that goes out after you start','A handbrake light that goes out on release','A fuel light that comes on when you are low'],'It should go out soon after you start. If it stays on, there may be a fault.'],
+['The motorway is quiet and you have been driving for a while. Which system is most likely to help you?','Lane-departure warning',['Traffic jam assist','Automotive night vision','Intelligent speed assist'],'On a dull, empty road you may get sleepy and drift. This warns you.'],
+['What does a lane-departure warning tell you?','You are drifting out of your lane',['You are going over the speed limit','There is a queue of traffic ahead','Your next exit is coming up'],'It is most useful when a long, quiet road makes you tired.'],
+['How can you make your car do less harm to the environment?','Make fewer short journeys',['Keep the air conditioning on','Stop using cruise control','Slow down with the gears'],'A cold engine uses more fuel.'],
+['Why are lots of short car trips bad for the environment?','A cold engine burns more fuel',['The tyres never get cold enough','The battery uses petrol to charge','The car has to carry more weight'],'Walk or cycle short trips, or do several jobs in one drive.'],
+['What do you gain by servicing your car when the maker says you should?','It stays reliable',['Your road tax goes down','Your insurance costs less','Your journeys get quicker'],'Regular servicing finds problems before they leave you stuck.'],
+['A friend skips every service on their car. What is most likely to happen?','It becomes more likely to break down',['Their road tax goes up each time','Their licence gets penalty points','Their car can no longer be insured'],'The service schedule is there to keep the car reliable.'],
+['Adaptive cruise control is on. Which of these is fine to do?','Look at the road signs',['Have a snack and a drink','Take your seat belt off','Hold your phone to read a text'],'The car holds its speed and its gap, but you are still the driver.'],
+['Who is in charge of the car when adaptive cruise control is on?','You are, the whole time',['The car, until you brake','The car, on motorways only','Nobody, below 30 mph'],'Never rely on the system. Stay ready to take action.'],
+['You drive with the clutch held down for a long time. What does this do?','You have less control of the car',['The engine gets much too hot','The tyres last much longer','The car burns far more fuel'],'With the clutch down, the engine can\'t help slow the car.'],
+['Why shouldn\'t you roll down a hill in neutral?','The engine can\'t help to slow you',['The brake lights stop working','The fuel tank empties faster','The tyres lose their air'],'You speed up and lose control. This is called coasting.'],
+['The limit is 30 mph and you want to pass a cyclist. How much space do they need?','At least as much as you would give a car',['At least the length of a car','Just enough to miss their handlebars','At least the width of two cars'],'And at least 1.5 metres. They may wobble or move round a hole.'],
+['You can\'t give a cyclist enough room to pass safely. What should you do?','Stay behind until you can',['Pass quickly to get it over with','Sound your horn so they move in','Pass slowly and very close'],'Wait for a gap where you can give at least 1.5 metres.'],
+['You have just driven through the water at this sign. What should you do next?','Try your brakes',['Put your hazard lights on','Speed up to dry the car','Check the air in your tyres'],'Wet brakes may not work well. Press them gently to check and dry them.',box('<path d="M48 14 92 92H4z" fill="#fff" stroke="#e31017" stroke-width="9" stroke-linejoin="round"/><text x="48" y="82" font-size="20" font-weight="800" text-anchor="middle" fill="#111">Ford</text>','#dfe4e8')],
+['What does a ford sign warn you about?','Water across the road',['A sharp drop at the side','A narrow bridge ahead','A garage in half a mile'],'Go through slowly, then test your brakes.']]}
 ];
 // Memory words. For each step: rule number -> [words, numbers of the questions that show them after an answer]
 const words=[
@@ -329,6 +373,10 @@ const words=[
 2:['Burn: water aplenty, minutes twenty.',[2]],4:['<b>H</b>elmet: <b>h</b>ands off.',[4]],5:['Forty-five keeps you alive.',[6]],
 7:['<b>MOT</b> has 3 letters: first one at 3 years.',[8]],8:['<b>Th</b>ird party is for <b>th</b>em, not you.',[9,10]],
 9:['<b>SORN</b>: <b>S</b>tatutory <b>O</b>ff <b>R</b>oad <b>N</b>otification.',[11]],10:['Six in two, and your licence is through.',[13]],12:['Drive for two, then a quarter-hour for you.',[16]]},
-{2:['<b>S</b>low, <b>s</b>top or <b>s</b>teer? Click.',[1,6,7,8]],5:['<b>SPOT</b>: <b>S</b>ide roads, <b>P</b>eople, <b>O</b>ncoming cars, <b>T</b>hings that hide others.',[10]]}];
+{2:['<b>S</b>low, <b>s</b>top or <b>s</b>teer? Click.',[1,6,7,8]],5:['<b>SPOT</b>: <b>S</b>ide roads, <b>P</b>eople, <b>O</b>ncoming cars, <b>T</b>hings that hide others.',[10]]},
+{0:['Cap on, spill gone.',[0,1]],1:['The <b>S</b> in ADA<b>S</b>: think <b>s</b>afety.',[2,3]],2:['Fire? Get out of the pipe.',[4,5]],3:['<b>PPC</b>: <b>P</b>eople, <b>P</b>hone, <b>C</b>ar.',[6,7]],
+4:['Long trip? Check the dip(stick).',[8,9]],5:['<b>ABS</b> light on: <b>A</b> <b>B</b>rake <b>S</b>pecialist.',[10,11]],6:['Quiet, sleepy, drifting.',[12,13]],7:['Cold engines drink more fuel.',[14,15]],
+8:['<b>Serv</b>ice it and it will <b>serv</b>e you.',[16,17]],9:['Cruise is on, but you are still the driver.',[18,19]],10:['<b>Co</b>asting: <b>co</b>ntrol lost.',[20,21]],
+11:['A bike gets a car\'s space.',[22,23]],12:['Wet wheels, test brakes.',[24,25]]}];
 words.forEach((w,i)=>Object.entries(w).forEach(([k,[t,qs]])=>{steps[i].r[k][3]=t;for(const n of qs)steps[i].q[n][5]=t}));
 return steps})();
