@@ -75,6 +75,7 @@ body[data-v=steps]{background:var(--panel)}
 .quiz .pic svg{height:clamp(124px,30vw,250px);width:auto;border-radius:8px}.ask{font-size:20px;line-height:1.3;font-weight:800;margin:0 0 14px}.quiz.nopic{grid-template-columns:minmax(0,1fr)}
 .mem{background:#dcebf7;color:#15191d;border-radius:8px;padding:8px 10px;margin-top:8px!important}.mem b{color:#005ea8;font-weight:800}
 .mocknav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.qmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin:14px 0}.qmap button{padding:0}.quizband .qmap .a{background:#15191d;color:#fff}.quizband .qmap .f{outline:4px solid #ffb000}.quizband .opts .on{background:#005ea8;border-color:#005ea8;color:#fff}
+.clipgo{display:block;background:#15191d;color:#fff;text-align:center;text-decoration:none;font-weight:600;border-radius:8px;padding:13px;margin-bottom:10px}.cliplist{display:grid;gap:10px;margin:16px 0}.quizband .cliplist button{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;border-radius:12px;padding:14px 16px;font-weight:600}.cliplist span+span{white-space:nowrap;font-weight:400}
 .again{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:14px}.again>li>b{display:block}
 </style></head><body>
 <nav aria-label="Sections"><a href="#steps" data-v="steps">Steps</a><a href="#practise" data-v="practise">Sign quiz</a><a href="#method-tab" data-v="method">Method</a><a href="#signs" data-v="signs">All signs</a><a href="#plan-tab" data-v="plan">Plan</a></nav>
@@ -204,6 +205,20 @@ let R=null;
 const mem=w=>w?`<p class="mem">${w}</p>`:'';
 const go=n=>`<a class="back" href="#${n?`step-${n}`:'steps'}">${n?'Back to the lesson':'All steps'}</a>`;
 function newRound(i){R={i,n:0,score:0,missed:[],pick:null,qs:mix(STEPS[i].q).sort((a,b)=>(T.ok[i+'|'+a[0]]||0)-(T.ok[i+'|'+b[0]]||0)).slice(0,10)};R.opts=mix([R.qs[0][1],...R.qs[0][2]])}
+// Hazard clips: the 3D scenes and the scoring are in clips.js, loaded only when needed. Best score per clip is saved.
+const CL=[['ball','Quiet street',5],['side','Town road',5],['horse','Country lane',5],['street','High street, two hazards',10],['cycle','Rainy evening',5],['merge','Dual carriageway',5]];
+let CB={};try{CB=JSON.parse(localStorage.getItem('clips-v1'))||{}}catch(e){}
+const clipSum=()=>CL.reduce((a,[k])=>a+(CB[k]||0),0),clipDone=()=>CL.filter(([k])=>k in CB).length;
+const clipLine=()=>clipDone()?`<p style="grid-column:1/-1">${clipDone()} of 6 played. Best total: ${clipSum()} out of 35.</p>`:'';
+function clips(){
+  const n=clipDone(),t=clipSum(),el=$('steps');
+  el.innerHTML=`${go()}<h1>Hazard clips</h1><p class="hook">Slow, stop or steer? Tap.</p><p>You are the driver. Tap the screen as soon as something starts to make you slow down, stop or change direction. The sooner you tap after it starts, the more you score, up to 5.</p><p>Don't tap in a steady beat. That scores 0, the same as in the real test.</p><div class="cliplist">${CL.map(([k,name,m],i)=>`<button data-c="${k}"><span>${i+1}. ${name}</span><span>${k in CB?`Best ${CB[k]} of ${m}`:'Not played'}</span></button>`).join('')}</div><p id="clipmsg" role="status">${n===6?`<b>Your best total is ${t} out of 35.</b> The real pass mark works out at about 21 out of 35. ${t>=28?'You are well above it.':t>=21?'You are above it. Aim for 28 to be safe.':'Use “Watch again with help” on your lowest clips.'}`:''}</p><h2 style="margin-top:24px">Official videos</h2><p><a href="https://www.youtube.com/watch?v=SdQRkmdhwJs">DVSA video: how the hazard test works</a></p><p><a href="https://safedrivingforlife.info/practice-hazard-perception-test">Free practice clips on the official DVSA learning site</a></p><p style="font-size:15px">The six clips here are animated and made for this app. They are not from the real test, and they are shorter.</p>`;
+  const open=async k=>{const say=$('clipmsg');say.textContent='Loading the clip…';
+    try{const m=await import('./clips.js');if(location.hash!=='#clips')return;
+      m.play(k,{onScore:x=>{CB[k]=Math.max(CB[k]||0,x);try{localStorage.setItem('clips-v1',JSON.stringify(CB))}catch(e){}},onClose:clips,onNext:()=>{clips();const i=CL.findIndex(c=>c[0]===k);if(i<5)open(CL[i+1][0]);else scrollTo(0,0)}})}
+    catch(e){say.textContent='The clip could not load. Check your internet and try again.'}};
+  el.querySelector('.cliplist').onclick=e=>{const b=e.target.closest('[data-c]');if(b)open(b.dataset.c)};
+}
 // Full mock: 10 signs and 5 questions from each of steps 1 to 8. No answers shown until the end. Saved, so it survives closing the app.
 const PASS=43,MINS=57;let M=null,MH=[],tick;
 try{MH=(JSON.parse(localStorage.getItem('mock-scores'))||[]).filter(Number.isFinite);M=JSON.parse(localStorage.getItem('mock-v1'))}catch(e){}
@@ -243,11 +258,12 @@ function mock(){
 }
 function steps(focus){
   const m=location.hash.match(/^#step-([1-9])(-quiz)?$/),el=$('steps');
+  if(location.hash==='#clips'){R=null;return clips()}
   if(location.hash==='#mock'){R=null;return mock()}
   if(location.hash==='#step-words'){R=null;el.innerHTML=`${go()}<h1>Memory words</h1>${STEPS.map((s,i)=>`<h2 style="margin-top:26px">${i+1}. ${s.n}</h2>${s.r.filter(x=>x[3]).map(x=>`<p class="mem" style="background:#fff">${x[3]}</p>`).join('')}`).join('')}`;return}
-  if(!m){R=null;el.innerHTML=`<h1>Theory test steps</h1><p class="lead">Take them in order. Read the lesson, then do the questions until the bar is full. When all nine are full, take mock tests.</p><ol class="steplist">${STEPS.map((s,i)=>`<li><a href="#step-${i+1}"><span class="no">${i+1}</span><h2>${s.n}</h2><p>${s.s}</p><p class="bar"><i style="width:${known(i)/s.q.length*100}%"></i></p><p style="grid-column:1/-1">${known(i)} of ${s.q.length} questions right</p></a></li>`).join('')}<li><a href="#mock"><span class="no">M</span><h2>Full mock test</h2><p>50 mixed questions in 57 minutes, like the real test</p>${MH.length?`<p style="grid-column:1/-1">Last score: ${MH.at(-1)} out of 50. Best: ${Math.max(...MH)}.</p>`:''}</a></li><li><a href="#step-words"><span class="no">A</span><h2>All the memory words</h2><p>A quick read before the test</p></a></li></ol><p style="margin-top:18px">A study aid based on the Highway Code, not the official question bank.</p>`;return}
+  if(!m){R=null;el.innerHTML=`<h1>Theory test steps</h1><p class="lead">Take them in order. Read the lesson, then do the questions until the bar is full. When all nine are full, take mock tests.</p><ol class="steplist">${STEPS.map((s,i)=>`<li><a href="#step-${i+1}"><span class="no">${i+1}</span><h2>${s.n}</h2><p>${s.s}</p><p class="bar"><i style="width:${known(i)/s.q.length*100}%"></i></p><p style="grid-column:1/-1">${known(i)} of ${s.q.length} questions right</p></a></li>`).join('')}<li><a href="#clips"><span class="no"><svg viewBox="0 0 30 34" width="30" height="34" aria-hidden="true"><path d="M4 3v28l24-14z" fill="currentColor"/></svg></span><h2>Hazard clips</h2><p>6 driving clips. Tap when you see danger develop.</p>${clipLine()}</a></li><li><a href="#mock"><span class="no">M</span><h2>Full mock test</h2><p>50 mixed questions in 57 minutes, like the real test</p>${MH.length?`<p style="grid-column:1/-1">Last score: ${MH.at(-1)} out of 50. Best: ${Math.max(...MH)}.</p>`:''}</a></li><li><a href="#step-words"><span class="no">A</span><h2>All the memory words</h2><p>A quick read before the test</p></a></li></ol><p style="margin-top:18px">A study aid based on the Highway Code, not the official question bank.</p>`;return}
   const i=m[1]-1,s=STEPS[i];
-  if(!m[2]){R=null;el.innerHTML=`${go()}<h1>${i+1}. ${s.n}</h1><p class="hook">${s.hook}</p><div class="lines">${s.r.map(([p,h,t,w])=>`<article>${p}<div><h3>${h}</h3><p>${t}</p>${mem(w)}</div></article>`).join('')}</div><button class="go" id="sgo">Practise these</button>`;
+  if(!m[2]){R=null;el.innerHTML=`${go()}<h1>${i+1}. ${s.n}</h1><p class="hook">${s.hook}</p><div class="lines">${s.r.map(([p,h,t,w])=>`<article>${p}<div><h3>${h}</h3><p>${t}</p>${mem(w)}</div></article>`).join('')}</div>${i===8?'<a class="clipgo" href="#clips">Play the hazard clips</a>':''}<button class="go" id="sgo">Practise these</button>`;
     $('sgo').onclick=()=>location.hash=`step-${i+1}-quiz`;return}
   if(!R||R.i!==i)newRound(i);
   const q=R.qs[R.n];
